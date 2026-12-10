@@ -4,7 +4,7 @@ import "./index.css";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import Home from "./pages/Home.jsx";
 import Detail from "./pages/Detail.jsx";
-import Hasil from "./pages/Hasil.jsx";
+import Results from "./pages/Results.jsx";
 import MainLayout from "./layout/MainLayout.jsx";
 import { Theme } from "@radix-ui/themes";
 import Tambah from "./pages/Tambah.jsx";
@@ -20,7 +20,7 @@ const router = createBrowserRouter([
       { path: "/", element: <Home /> },
       { path: "/tentang", element: <TentangKami /> },
       { path: "/detail/:id", element: <Detail /> },
-      { path: "/hasil", element: <Hasil /> },
+      { path: "/hasil", element: <Results /> },
       { path: "/tambah", element: <Tambah /> },
       { path: "/edit/:id", element: <Edit /> },
       { path: "/secret", element: <Login /> },
