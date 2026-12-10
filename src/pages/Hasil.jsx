@@ -1,8 +1,9 @@
 import { useEffect, useState, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { getStudiosByQuery } from "../services/studioAPI";
+
 import StudioCard from "../components/studios/StudioCard";
-import Loading from "../components/Loading";
+import Loading from "../components/common/Loading";
 
 const sortOptions = [
   { name: "A - Z", value: "asc" },
