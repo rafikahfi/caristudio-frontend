@@ -12,7 +12,6 @@ import TentangKami from "./pages/TentangKami.jsx";
 import Edit from "./pages/Edit.jsx";
 import Login from "./pages/Login.jsx";
 import NotFound from "./pages/NotFound.jsx";
-import Compare from "./pages/Compare.jsx";
 
 const router = createBrowserRouter([
   {
@@ -25,7 +24,6 @@ const router = createBrowserRouter([
       { path: "/tambah", element: <Tambah /> },
       { path: "/edit/:id", element: <Edit /> },
       { path: "/secret", element: <Login /> },
-      { path: "/compare", element: <Compare /> },
       { path: "/*", element: <NotFound /> },
     ],
   },
@@ -36,5 +34,5 @@ createRoot(document.getElementById("root")).render(
     <Theme>
       <RouterProvider router={router} />
     </Theme>
-  </StrictMode>
+  </StrictMode>,
 );
