@@ -9,7 +9,7 @@ import StudioImageUpload from "../components/studios/forms/StudioImageUpload";
 
 const isAdmin = () => localStorage.getItem("admin") === "true";
 
-function Tambah() {
+function AddStudio() {
   if (!isAdmin()) {
     return <NotAuthorized />;
   }
@@ -355,4 +355,4 @@ function AddStudioForm() {
   );
 }
 
-export default Tambah;
+export default AddStudio;

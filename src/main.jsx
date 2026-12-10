@@ -7,9 +7,9 @@ import Detail from "./pages/Detail.jsx";
 import Results from "./pages/Results.jsx";
 import MainLayout from "./layout/MainLayout.jsx";
 import { Theme } from "@radix-ui/themes";
-import Tambah from "./pages/Tambah.jsx";
+import AddStudio from "./pages/AddStudio.jsx";
 import TentangKami from "./pages/TentangKami.jsx";
-import Edit from "./pages/Edit.jsx";
+import EditStudio from "./pages/EditStudio.jsx";
 import Login from "./pages/Login.jsx";
 import NotFound from "./pages/NotFound.jsx";
 
@@ -21,8 +21,8 @@ const router = createBrowserRouter([
       { path: "/tentang", element: <TentangKami /> },
       { path: "/detail/:id", element: <Detail /> },
       { path: "/hasil", element: <Results /> },
-      { path: "/tambah", element: <Tambah /> },
-      { path: "/edit/:id", element: <Edit /> },
+      { path: "/tambah", element: <AddStudio /> },
+      { path: "/edit/:id", element: <EditStudio /> },
       { path: "/secret", element: <Login /> },
       { path: "/*", element: <NotFound /> },
     ],

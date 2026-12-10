@@ -12,7 +12,7 @@ const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 const isAdmin = () => localStorage.getItem("admin") === "true";
 
-function Edit() {
+function EditStudio() {
   if (!isAdmin()) {
     return <NotAuthorized />;
   }
@@ -415,4 +415,4 @@ function EditStudioForm() {
   );
 }
 
-export default Edit;
+export default EditStudio;
