@@ -3,7 +3,7 @@ import Loading from "../common/Loading";
 
 const LIMIT = 6;
 
-function StudioResults({ studios, loading, showAll, onShowAll }) {
+export default function StudioResults({ studios, loading, showAll, onShowAll }) {
   if (loading) {
     return <Loading />;
   }
@@ -46,5 +46,3 @@ function StudioResults({ studios, loading, showAll, onShowAll }) {
     </>
   );
 }
-
-export default StudioResults;

@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function StudioBooking({ studio, formVisible }) {
+export default function StudioBooking({ studio, formVisible }) {
   const [jamMulai, setJamMulai] = useState("");
   const [durasi, setDurasi] = useState("");
 
@@ -163,5 +163,3 @@ function StudioBooking({ studio, formVisible }) {
     </>
   );
 }
-
-export default StudioBooking;

@@ -6,7 +6,7 @@ import HeroSlideshow from "../components/home/HeroSlideshow";
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
-function Home() {
+export default function Home() {
   const [serverError, setServerError] = useState(false);
   const [loadingServerCheck, setLoadingServerCheck] = useState(true);
   const [studios, setStudios] = useState([]);
@@ -71,5 +71,3 @@ function Home() {
     </div>
   );
 }
-
-export default Home;

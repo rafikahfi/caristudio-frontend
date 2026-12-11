@@ -6,9 +6,7 @@ import StudioGallery from "../components/studios/detail/StudioGallery";
 import StudioMap from "../components/studios/detail/StudioMap";
 import StudioBooking from "../components/studios/detail/StudioBooking";
 
-const isAdmin = () => localStorage.getItem("admin") === "true";
-
-function Detail() {
+export default function Detail() {
   const { id } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
@@ -17,6 +15,25 @@ function Detail() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [formVisible, setFormVisible] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  useEffect(() => {
+    const checkAdmin = async () => {
+      try {
+        const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/admin/me`, {
+          method: "GET",
+          credentials: "include",
+        });
+
+        setIsAdmin(res.ok);
+      } catch (error) {
+        console.error("❌ Gagal memeriksa akses admin:", error);
+        setIsAdmin(false);
+      }
+    };
+
+    checkAdmin();
+  }, []);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "auto" });
@@ -143,7 +160,7 @@ function Detail() {
           Lihat Peta
         </button>
 
-        {isAdmin() && (
+        {isAdmin && (
           <button
             type="button"
             onClick={() => navigate(`/edit/${studio._id || studio.id}`)}
@@ -167,5 +184,3 @@ function Detail() {
     </div>
   );
 }
-
-export default Detail;

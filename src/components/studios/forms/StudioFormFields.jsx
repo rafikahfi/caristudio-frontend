@@ -14,7 +14,7 @@ export function FormInput({ label, name, type = "text", value, onChange, require
   );
 }
 
-export function FormTextArea({ label, name, value, onChange }) {
+export default function FormTextArea({ label, name, value, onChange }) {
   return (
     <div>
       <label className="block text-sm font-medium text-gray-700 mb-1">{label}</label>

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { districts, regencies } from "../../data/locations";
 
-function LocationMarquee() {
+export default function LocationMarquee() {
   const [isPaused, setIsPaused] = useState(false);
   const [duration, setDuration] = useState(0);
 
@@ -70,5 +70,3 @@ function LocationMarquee() {
     </div>
   );
 }
-
-export default LocationMarquee;

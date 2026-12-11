@@ -10,7 +10,7 @@ const sortOptions = [
   { name: "Z - A", value: "desc" },
 ];
 
-function Hasil() {
+export default function Results() {
   /* ==================== STATE ==================== */
   const [showAll, setShowAll] = useState(false);
   const [studios, setStudios] = useState([]);
@@ -18,11 +18,30 @@ function Hasil() {
   const [error, setError] = useState(false);
   const [sortOrder, setSortOrder] = useState("asc");
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
 
   /* ==================== ROUTER ==================== */
   const location = useLocation();
   const navigate = useNavigate();
   const dropdownRef = useRef(null);
+
+  useEffect(() => {
+    const checkAdmin = async () => {
+      try {
+        const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/admin/me`, {
+          method: "GET",
+          credentials: "include",
+        });
+
+        setIsAdmin(res.ok);
+      } catch (error) {
+        console.error("❌ Gagal memeriksa akses admin:", error);
+        setIsAdmin(false);
+      }
+    };
+
+    checkAdmin();
+  }, []);
 
   /* ==================== URL PARAMETERS ==================== */
   const params = new URLSearchParams(location.search);
@@ -201,7 +220,7 @@ function Hasil() {
       </div>
 
       {/* ADD STUDIO BUTTON - ADMIN ONLY */}
-      {localStorage.getItem("admin") === "true" && (
+      {isAdmin && (
         <div className="flex justify-end mb-4 px-4 sm:px-0">
           <button
             type="button"
@@ -218,5 +237,3 @@ function Hasil() {
     </div>
   );
 }
-
-export default Hasil;

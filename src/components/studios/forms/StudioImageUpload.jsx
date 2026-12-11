@@ -1,4 +1,4 @@
-function StudioImageUpload({
+export default function StudioImageUpload({
   thumbnailPreview,
   onThumbnailChange,
   imagePreviews,
@@ -64,5 +64,3 @@ function StudioImageUpload({
     </>
   );
 }
-
-export default StudioImageUpload;

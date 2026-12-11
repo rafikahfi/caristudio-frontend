@@ -4,7 +4,7 @@ import { LazyLoadImage } from "react-lazy-load-image-component";
 import "react-lazy-load-image-component/src/effects/blur.css";
 import { getStudioImageUrl } from "../../utils/getStudioImageUrl";
 
-function HeroSlideshow({ studios }) {
+export default function HeroSlideshow({ studios }) {
   const [currentHeroIndex, setCurrentHeroIndex] = useState(0);
 
   const navigate = useNavigate();
@@ -55,5 +55,3 @@ function HeroSlideshow({ studios }) {
     </div>
   );
 }
-
-export default HeroSlideshow;

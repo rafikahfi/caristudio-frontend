@@ -15,7 +15,7 @@ L.Icon.Default.mergeOptions({
   shadowUrl: markerShadow,
 });
 
-function StudioMap({ location, studioName }) {
+export default function StudioMap({ location, studioName }) {
   const isValidLatLng = (lokasi) => {
     return (
       lokasi &&
@@ -49,5 +49,3 @@ function StudioMap({ location, studioName }) {
     </div>
   );
 }
-
-export default StudioMap;

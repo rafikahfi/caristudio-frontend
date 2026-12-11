@@ -5,7 +5,7 @@ import { getStudioImageUrl } from "../../utils/getStudioImageUrl";
 
 const DEFAULT_IMAGE = "/default.jpg";
 
-function StudioCard({ studioId, studioName, priceLabel, imagePath }) {
+export default function StudioCard({ studioId, studioName, priceLabel, imagePath }) {
   const imageUrl = getStudioImageUrl(imagePath);
 
   return (
@@ -38,5 +38,3 @@ function StudioCard({ studioId, studioName, priceLabel, imagePath }) {
     </Link>
   );
 }
-
-export default StudioCard;

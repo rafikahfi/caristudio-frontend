@@ -10,7 +10,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { LazyLoadImage } from "react-lazy-load-image-component";
 import "react-lazy-load-image-component/src/effects/blur.css";
 
-function StudioGallery({ images = [] }) {
+export default function StudioGallery({ images = [] }) {
   const [sliderInstance, setSliderInstance] = useState(null);
   const [imageRatios, setImageRatios] = useState({});
 
@@ -113,5 +113,3 @@ function StudioGallery({ images = [] }) {
     </div>
   );
 }
-
-export default StudioGallery;

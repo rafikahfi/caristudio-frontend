@@ -98,6 +98,7 @@ export const createStudio = async (studioData) => {
   try {
     const res = await fetch(`${BASE_URL}/api/studios`, {
       method: "POST",
+      credentials: "include",
       body: studioData,
     });
 
@@ -118,6 +119,7 @@ export const updateStudio = async (id, studioData) => {
   try {
     const res = await fetch(`${BASE_URL}/api/studios/${id}`, {
       method: "PUT",
+      credentials: "include",
       body: studioData,
     });
 
@@ -138,6 +140,7 @@ export const deleteStudio = async (id) => {
   try {
     const res = await fetch(`${BASE_URL}/api/studios/${id}`, {
       method: "DELETE",
+      credentials: "include",
     });
 
     if (!res.ok) throw new Error("Gagal hapus studio");

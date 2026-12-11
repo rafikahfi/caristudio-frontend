@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { districts, regencies } from "../../data/locations";
 
-function SearchBar() {
+export default function SearchBar() {
   const [query, setQuery] = useState("");
   const [searchType, setSearchType] = useState("kecamatan");
   const [selectedOption, setSelectedOption] = useState("");
@@ -146,5 +146,3 @@ function SearchBar() {
     </form>
   );
 }
-
-export default SearchBar;

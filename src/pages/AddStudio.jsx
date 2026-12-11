@@ -7,10 +7,38 @@ import { FormInput, FormTextArea } from "../components/studios/forms/StudioFormF
 import StudioLocationPreview from "../components/studios/forms/StudioLocationPreview";
 import StudioImageUpload from "../components/studios/forms/StudioImageUpload";
 
-const isAdmin = () => localStorage.getItem("admin") === "true";
+const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
-function AddStudio() {
-  if (!isAdmin()) {
+export default function AddStudio() {
+  const [isAdmin, setIsAdmin] = useState(null);
+
+  useEffect(() => {
+    const checkAdmin = async () => {
+      try {
+        const res = await fetch(`${BASE_URL}/api/admin/me`, {
+          method: "GET",
+          credentials: "include",
+        });
+
+        setIsAdmin(res.ok);
+      } catch (error) {
+        console.error("❌ Gagal memeriksa akses admin:", error);
+        setIsAdmin(false);
+      }
+    };
+
+    checkAdmin();
+  }, []);
+
+  if (isAdmin === null) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <p className="text-gray-500">Memeriksa akses admin...</p>
+      </div>
+    );
+  }
+
+  if (!isAdmin) {
     return <NotAuthorized />;
   }
 
@@ -214,9 +242,9 @@ function AddStudioForm() {
     originalImages.forEach(({ file }) => data.append("gambar", file));
     try {
       setLoading(true);
-      const BASE_URL = import.meta.env.VITE_API_BASE_URL; // ⬅️ Tambahin ini DI DALAM handleSubmit
       const res = await fetch(`${BASE_URL}/api/studios`, {
         method: "POST",
+        credentials: "include",
         body: data,
       });
 
@@ -354,5 +382,3 @@ function AddStudioForm() {
     </div>
   );
 }
-
-export default AddStudio;

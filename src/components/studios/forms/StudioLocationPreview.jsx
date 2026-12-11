@@ -1,4 +1,4 @@
-function StudioLocationPreview({ latitude, longitude }) {
+export default function StudioLocationPreview({ latitude, longitude }) {
   const latFloat = parseFloat(latitude);
   const lngFloat = parseFloat(longitude);
 
@@ -17,5 +17,3 @@ function StudioLocationPreview({ latitude, longitude }) {
     </div>
   );
 }
-
-export default StudioLocationPreview;

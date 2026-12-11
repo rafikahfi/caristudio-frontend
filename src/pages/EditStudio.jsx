@@ -10,12 +10,36 @@ import StudioImageUpload from "../components/studios/forms/StudioImageUpload";
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
-const isAdmin = () => localStorage.getItem("admin") === "true";
+export default function EditStudio() {
+  const [isAdmin, setIsAdmin] = useState(null);
 
-function EditStudio() {
-  if (!isAdmin()) {
-    return <NotAuthorized />;
+  useEffect(() => {
+    const checkAdmin = async () => {
+      try {
+        const res = await fetch(`${BASE_URL}/api/admin/me`, {
+          method: "GET",
+          credentials: "include",
+        });
+
+        setIsAdmin(res.ok);
+      } catch (error) {
+        console.error("❌ Gagal memeriksa akses admin:", error);
+        setIsAdmin(false);
+      }
+    };
+
+    checkAdmin();
+  }, []);
+
+  if (isAdmin === null) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <p className="text-gray-500">Memeriksa akses admin...</p>
+      </div>
+    );
   }
+
+  if (!isAdmin) return <NotAuthorized />;
 
   return <EditStudioForm />;
 }
@@ -414,5 +438,3 @@ function EditStudioForm() {
     </div>
   );
 }
-
-export default EditStudio;

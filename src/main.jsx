@@ -8,7 +8,7 @@ import Results from "./pages/Results.jsx";
 import MainLayout from "./layout/MainLayout.jsx";
 import { Theme } from "@radix-ui/themes";
 import AddStudio from "./pages/AddStudio.jsx";
-import TentangKami from "./pages/TentangKami.jsx";
+import AboutUs from "./pages/AboutUs.jsx";
 import EditStudio from "./pages/EditStudio.jsx";
 import Login from "./pages/Login.jsx";
 import NotFound from "./pages/NotFound.jsx";
@@ -18,7 +18,7 @@ const router = createBrowserRouter([
     element: <MainLayout />,
     children: [
       { path: "/", element: <Home /> },
-      { path: "/tentang", element: <TentangKami /> },
+      { path: "/tentang", element: <AboutUs /> },
       { path: "/detail/:id", element: <Detail /> },
       { path: "/hasil", element: <Results /> },
       { path: "/tambah", element: <AddStudio /> },
