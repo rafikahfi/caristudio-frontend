@@ -8,6 +8,7 @@ import StudioLocationPreview from "../components/studios/forms/StudioLocationPre
 import StudioImageUpload from "../components/studios/forms/StudioImageUpload";
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL;
+const MAX_UPLOAD_SIZE = 3.5 * 1024 * 1024; // 3.5 MB
 
 export default function AddStudio() {
   const [isAdmin, setIsAdmin] = useState(null);
@@ -130,15 +131,16 @@ function AddStudioForm() {
       const compressedFiles = await Promise.all(
         validFiles.map((file) =>
           imageCompression(file, {
-            maxSizeMB: 0.3,
-            maxWidthOrHeight: 1024,
+            maxSizeMB: 0.5,
+            maxWidthOrHeight: 1920,
+            initialQuality: 0.9,
             useWebWorker: true,
             fileType: "image/webp",
           }),
         ),
       );
 
-      const newImages = validFiles.map((file, index) => {
+      const newImages = compressedFiles.map((file) => {
         const id = crypto.randomUUID();
 
         return {
@@ -146,7 +148,7 @@ function AddStudioForm() {
           file,
           preview: {
             id,
-            url: createPreviewUrl(compressedFiles[index]),
+            url: createPreviewUrl(file),
           },
         };
       });
@@ -174,12 +176,12 @@ function AddStudioForm() {
 
     try {
       const previewCompressed = await imageCompression(file, {
-        maxSizeMB: 0.3,
+        maxSizeMB: 0.2,
         maxWidthOrHeight: 800,
+        initialQuality: 0.85,
         useWebWorker: true,
         fileType: "image/webp",
       });
-
       const compressedFile = new File([previewCompressed], "thumbnail.webp", {
         type: "image/webp",
       });
@@ -221,6 +223,16 @@ function AddStudioForm() {
     if (!formData.latitude || !formData.longitude) return alert("Koordinat belum lengkap.");
     if (originalImages.length === 0) return alert("Minimal upload 1 gambar studio.");
     if (!thumbnailFile) return alert("Thumbnail belum dipilih.");
+
+    const totalImageSize = thumbnailFile.size + originalImages.reduce((total, image) => total + image.file.size, 0);
+
+    if (totalImageSize > MAX_UPLOAD_SIZE) {
+      const totalSizeMB = (totalImageSize / (1024 * 1024)).toFixed(2);
+
+      return alert(
+        `Total ukuran gambar ${totalSizeMB} MB. Maksimal 3.5 MB. Silakan kurangi jumlah gambar atau kompres ulang gambar.`,
+      );
+    }
 
     const lat = parseFloat(formData.latitude);
     const lng = parseFloat(formData.longitude);
